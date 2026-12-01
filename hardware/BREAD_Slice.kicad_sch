@@ -11190,7 +11190,7 @@
 		)
 		(uuid "32ad8e0b-4ae2-4e59-b99b-ab96c0fb95c0")
 	)
-	(text "Level shifting (Nano 5 V <-> MAX31855K 3.3 V):\n- U7 74LVC245A on +3V3, A->B: CS1-4 and SCK from the Nano\n  (5 V-tolerant inputs) drive the MAX31855K inputs at 3.3 V.\n- R2-R5 hold CS1-4 high on the 5 V side, so every converter\n  stays deselected while the Nano is in reset.\n- U8 74AHCT1G125 on +5V returns SO to the Nano: TTL input\n  (VIH 2.0 V) against the MAX31855K VOH >= VCC - 0.4 = 2.9 V;\n  the ATmega328P needs 3.0 V (0.6 VCC) at 5 V.\n- R6 holds SO_3V3 low while no converter drives it\n  (SO is high-impedance while CS is high).\n- Hardware SPI: SCK D13, MISO D12; D11 (MOSI) unused."
+	(text "Level shifting (Nano 5 V <-> MAX31855K 3.3 V):\n- U7 74LVC245A on +3V3, A->B: CS1-4 and SCK from the Nano\n  (5 V-tolerant inputs) drive the MAX31855K inputs at 3.3 V.\n- R2-R5 hold CS1-4 high on the 5 V side, so every converter\n  stays deselected while the Nano is in reset.\n- U8 74AHCT1G125 on +5V returns SO to the Nano: TTL input\n  (VIH 2.0 V) against the MAX31855K VOH >= VCC - 0.4 = 2.9 V;\n  the ATmega328P needs 3.0 V (0.6 VCC) at 5 V.\n- R6 holds SO_3V3 low while no converter drives it\n  (SO is high-impedance while CS is high).\n- Hardware SPI: SCK D13, MISO D12; D11 (MOSI) unused.\n- U7 channel order (A0-A4: SCK, CS4, CS3, CS2, CS1) follows\n  the board: the channels are identical."
 		(exclude_from_sim no)
 		(at 205.74 100.33 0)
 		(effects
@@ -11326,8 +11326,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
-		(at 185.42 48.26 0)
-		(mirror y)
+		(at 185.42 45.72 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11337,7 +11336,7 @@
 		(dnp no)
 		(uuid "fddfa880-7bbd-41e6-8613-1bdda50a16a9")
 		(property "Reference" "J1"
-			(at 185.42 42.545 0)
+			(at 185.42 37.465 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11347,7 +11346,7 @@
 			)
 		)
 		(property "Value" "I2C_01x04"
-			(at 185.42 57.15 0)
+			(at 185.42 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11357,7 +11356,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
-			(at 185.42 48.26 0)
+			(at 185.42 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11368,7 +11367,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 48.26 0)
+			(at 185.42 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11379,7 +11378,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 48.26 0)
+			(at 185.42 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11468,7 +11467,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 50.8) (xy 195.58 50.8)
+			(xy 190.5 43.18) (xy 195.58 43.18)
 		)
 		(stroke
 			(width 0)
@@ -11479,7 +11478,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 195.58 50.8 270)
+		(at 195.58 43.18 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11489,7 +11488,7 @@
 		(dnp no)
 		(uuid "d217c696-cbf2-42f0-8b09-63d404051f2c")
 		(property "Reference" "#PWR520"
-			(at 195.58 56.8 0)
+			(at 195.58 49.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11500,7 +11499,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 199.39 50.8 90)
+			(at 199.39 43.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11511,7 +11510,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 195.58 50.8 0)
+			(at 195.58 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11522,7 +11521,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 50.8 0)
+			(at 195.58 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11533,7 +11532,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 195.58 50.8 0)
+			(at 195.58 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11557,7 +11556,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 53.34) (xy 193.04 53.34)
+			(xy 190.5 40.64) (xy 195.58 40.64)
 		)
 		(stroke
 			(width 0)
@@ -11566,20 +11565,9 @@
 		)
 		(uuid "20a389b6-461c-4fea-85ad-e01cfc22d58a")
 	)
-	(wire
-		(pts
-			(xy 193.04 53.34) (xy 193.04 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 0 0 0 1)
-		)
-		(uuid "ae6c544e-eef2-4fc1-b63e-2e4641c3190a")
-	)
 	(symbol
 		(lib_id "power:GND")
-		(at 193.04 58.42 0)
+		(at 195.58 40.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11589,7 +11577,7 @@
 		(dnp no)
 		(uuid "26e19e56-f094-4468-bb34-e397c244920e")
 		(property "Reference" "#PWR521"
-			(at 193.04 64.42 0)
+			(at 201.58 40.64 270)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11600,7 +11588,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 193.04 62.738 0)
+			(at 199.898 40.64 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11610,7 +11598,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 193.04 58.42 0)
+			(at 195.58 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11621,7 +11609,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 58.42 0)
+			(at 195.58 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11632,7 +11620,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 193.04 58.42 0)
+			(at 195.58 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12831,7 +12819,7 @@
 		(color 0 0 0 0)
 		(uuid "ebaee45d-df9d-42d0-b8dc-82fdc9fbaa88")
 	)
-	(label "I2C_CLK"
+	(label "I2C_DAT"
 		(at 274.32 45.72 0)
 		(effects
 			(font
@@ -12841,7 +12829,7 @@
 		)
 		(uuid "7fe3477b-04fd-4072-97a4-af94bec3b387")
 	)
-	(label "I2C_DAT"
+	(label "I2C_CLK"
 		(at 274.32 48.26 0)
 		(effects
 			(font
@@ -12928,7 +12916,7 @@
 			)
 		)
 	)
-	(text "U9 PCA9306 (TI SCPS113): VREF1 = +3V3, VREF2 and EN\nfrom +5V through R7 200k with C17 100 pF (9.2.2.1);\n4.7k pull-ups on both sides (9.2.2.2)."
+	(text "U9 PCA9306 (TI SCPS113): VREF1 = +3V3, VREF2 and EN\nfrom +5V through R7 200k with C17 100 pF (9.2.2.1);\n4.7k pull-ups on both sides (9.2.2.2). The two channels are\nidentical: SCL1/SCL2 carry SDA and SDA1/SDA2 SCL, as laid out."
 		(exclude_from_sim no)
 		(at 175.26 64.77 0)
 		(effects
