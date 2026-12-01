@@ -5933,7 +5933,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005fcad89b")
 		(property "Reference" "A1"
-			(at 40.64 182.6006 0)
+			(at 36.83 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
