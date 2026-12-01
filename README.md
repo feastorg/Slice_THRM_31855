@@ -76,10 +76,16 @@ while the Nano is in reset.
 | A4 / A5 | I2C_DAT / I2C_CLK | BREAD bus (J2), and J1 through the level shifter |
 
 J1 is a 3.3 V Qwiic port behind a PCA9306 level shifter, with 4.7k
-pull-ups (R10, R11) on the 3.3 V side. R8 and R9, the 4.7k pull-ups
-from the BREAD bus to +5V, are fitted DNP: no other slice pulls the
-bus up, and four of these slices in parallel would sink 3.9 mA, past
-the 3 mA I2C limit. The board is two layers of 1 oz copper,
+pull-ups (R10, R11) on the 3.3 V side; U9's 5 V side takes its pull-up
+from the bus controller. R8 and R9, 4.7k pull-ups from the BREAD bus to
++5V, are fitted DNP. The bus I2C level is not defined fleet-wide
+(bread-infra `spec/slice/slice-interface-1.md`, "Logic levels and
+pull-ups"). On the default stack, Loaf_x004 and a Raspberry Pi with no
+translation on the Loaf, the Pi's own pull-ups hold the bus at 3.3 V,
+and a 4.7k pull-up to +5V would lift the Pi's pins above 3.3 V. Four
+THRM slices fitted would also sink 3.9 mA at VOL 0.4 V, past the 3 mA
+limit (TI SCPS113O §9.1.1). Fit R8 and R9 only on a 5 V stack with no
+other pull-up. The board is two layers of 1 oz copper,
 1.6 mm thick.
 
 ## Installation

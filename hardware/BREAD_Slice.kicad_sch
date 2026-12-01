@@ -11213,7 +11213,7 @@
 		)
 		(uuid "b1b42dd8-a4f7-4479-ad0c-75639a17e61b")
 	)
-	(text "R8/R9 DNP (footprints kept): no\nother slice pulls up the shared bus;\nfour THRM slices at 4.7k (1.18k)\nwould sink 3.9 mA at VOL 0.4 V from\n5 V, past the 3 mA I2C limit."
+	(text "R8/R9 DNP: +5V pull-ups would lift the\nPi's 3.3 V bus. Fit only on a 5 V stack\nwith no other pull-up (see README)."
 		(exclude_from_sim no)
 		(at 245.11 53.34 0)
 		(effects
