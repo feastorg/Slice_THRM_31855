@@ -4631,6 +4631,23 @@
 	)
 	(wire
 		(pts
+			(xy 83.82 127) (xy 91.44 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 194 194 0 1)
+		)
+		(uuid "924f9537-c2ac-4731-a096-9e7925796ea1")
+	)
+	(junction
+		(at 91.44 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cf46c477-5649-4972-89c1-136a84805051")
+	)
+	(wire
+		(pts
 			(xy 43.18 181.61) (xy 43.18 180.34)
 		)
 		(stroke
@@ -8832,7 +8849,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 149.86 114.3 0)
+		(at 91.44 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8842,7 +8859,7 @@
 		(dnp no)
 		(uuid "57fd57c8-3d72-4b22-a1a3-715ab80040bc")
 		(property "Reference" "R2"
-			(at 151.13 113.03 0)
+			(at 92.71 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8853,7 +8870,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 151.13 114.935 0)
+			(at 92.71 125.095 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8864,7 +8881,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 149.86 114.3 0)
+			(at 91.44 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8875,7 +8892,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 114.3 0)
+			(at 91.44 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8886,7 +8903,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 149.86 114.3 0)
+			(at 91.44 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8913,7 +8930,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 149.86 111.76 0)
+		(at 91.44 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8923,7 +8940,7 @@
 		(dnp no)
 		(uuid "bfa381b6-8c3d-4a95-8461-007f1057c061")
 		(property "Reference" "#PWR505"
-			(at 149.86 117.76 0)
+			(at 91.44 127.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8934,7 +8951,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 149.86 107.95 0)
+			(at 91.44 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8944,7 +8961,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 111.76 0)
+			(at 91.44 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8955,7 +8972,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 111.76 0)
+			(at 91.44 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8966,7 +8983,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 149.86 111.76 0)
+			(at 91.44 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8990,33 +9007,16 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 116.84) (xy 149.86 116.84)
+			(xy 142.24 116.84) (xy 154.94 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
-			(color 194 194 0 1)
-		)
-		(uuid "9bef13e8-3a2f-4d44-a40a-141a6309acd4")
-	)
-	(wire
-		(pts
-			(xy 149.86 116.84) (xy 154.94 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 194 194 0 1)
+			(color 0 0 194 1)
 		)
 		(uuid "0868c79a-0baf-4046-92d8-142c6064d365")
 	)
-	(junction
-		(at 149.86 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "427761f7-f1f4-4a42-93b7-4ba3643bf61d")
-	)
-	(label "CS1"
+	(label "SCK"
 		(at 142.24 116.84 0)
 		(effects
 			(font
@@ -9033,11 +9033,11 @@
 		(stroke
 			(width 0)
 			(type default)
-			(color 194 194 0 1)
+			(color 0 0 194 1)
 		)
 		(uuid "5dc0d6eb-c5dd-4572-ac66-79c58a926c7c")
 	)
-	(label "CS1_3V3"
+	(label "SCK_3V3"
 		(at 195.58 116.84 0)
 		(effects
 			(font
@@ -9058,7 +9058,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "50314484-582c-4df4-b762-527c9d198f9b")
-		(property "Reference" "R3"
+		(property "Reference" "R5"
 			(at 135.89 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9122,7 +9122,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "R3")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -9233,7 +9233,7 @@
 		(color 0 0 0 0)
 		(uuid "b3923cc8-0485-4742-b405-d43cc08eba23")
 	)
-	(label "CS2"
+	(label "CS4"
 		(at 127 119.38 0)
 		(effects
 			(font
@@ -9254,7 +9254,7 @@
 		)
 		(uuid "a08abdb9-9eb7-4a97-ab81-5a99ed79d7f5")
 	)
-	(label "CS2_3V3"
+	(label "CS4_3V3"
 		(at 195.58 119.38 0)
 		(effects
 			(font
@@ -9492,7 +9492,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "60e50899-21ab-4b57-8a23-1ad04fa5ebb2")
-		(property "Reference" "R5"
+		(property "Reference" "R3"
 			(at 105.41 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9556,7 +9556,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "R5")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -9667,7 +9667,7 @@
 		(color 0 0 0 0)
 		(uuid "3285ab85-fdda-4320-8f15-2f9266a7187b")
 	)
-	(label "CS4"
+	(label "CS2"
 		(at 96.52 124.46 0)
 		(effects
 			(font
@@ -9688,7 +9688,7 @@
 		)
 		(uuid "14987490-59d9-4b99-8814-e7d48caba42b")
 	)
-	(label "CS4_3V3"
+	(label "CS2_3V3"
 		(at 195.58 124.46 0)
 		(effects
 			(font
@@ -9700,17 +9700,17 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 127) (xy 154.94 127)
+			(xy 91.44 127) (xy 154.94 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
-			(color 0 0 194 1)
+			(color 194 194 0 1)
 		)
 		(uuid "22969852-3157-413a-85d9-76b75d9a162e")
 	)
-	(label "SCK"
-		(at 96.52 127 0)
+	(label "CS1"
+		(at 83.82 127 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9726,11 +9726,11 @@
 		(stroke
 			(width 0)
 			(type default)
-			(color 0 0 194 1)
+			(color 194 194 0 1)
 		)
 		(uuid "81396d8b-9b1a-4a04-abee-68a89147b7f1")
 	)
-	(label "SCK_3V3"
+	(label "CS1_3V3"
 		(at 195.58 127 0)
 		(effects
 			(font
