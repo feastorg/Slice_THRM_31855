@@ -12927,7 +12927,7 @@
 			)
 		)
 	)
-	(text "U9 PCA9306 (TI SCPS113): VREF1 = +3V3, VREF2 and EN\nfrom +5V through R7 200k with C17 100 pF (9.2.2.1);\n4.7k pull-ups R10/R11 to +3V3 (9.2.2.2). The two channels are\nidentical: SCL1/SCL2 carry SDA and SDA1/SDA2 SCL, as laid out."
+	(text "U9 PCA9306D (SO-8: NXP PCA9306 data sheet; TI makes no SO-8). VREF1 = +3V3; VREF2 and EN\nfrom +5V through R7 200k, C17 100 pF on VREF2 (TI SCPS113O 9.2.2.1). Pull-ups 4.7k: R10/R11\nto +3V3 (SCPS113O 9.2.2.2). The two switches are identical (SCPS113O 9.1.1): SCL1/SCL2 carry\nSDA and SDA1/SDA2 SCL, as laid out."
 		(exclude_from_sim no)
 		(at 175.26 64.77 0)
 		(effects
