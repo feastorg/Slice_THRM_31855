@@ -11213,6 +11213,17 @@
 		)
 		(uuid "b1b42dd8-a4f7-4479-ad0c-75639a17e61b")
 	)
+	(text "R8/R9 DNP (footprints kept): no\nother slice pulls up the shared bus;\nfour THRM slices at 4.7k (1.18k)\nwould sink 3.9 mA at VOL 0.4 V from\n5 V, past the 3 mA I2C limit."
+		(exclude_from_sim no)
+		(at 245.11 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5b0f2c1e-8a4d-4f7e-9c21-3d6a1e8b7f42")
+	)
 	(text "Qwiic port (3.3 V)"
 		(exclude_from_sim no)
 		(at 173.99 17.78 0)
@@ -12461,7 +12472,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "e875fee1-d83a-47e3-8969-aee1122b2392")
 		(property "Reference" "R8"
 			(at 263.525 34.925 0)
@@ -12564,7 +12575,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4dea9839-7e3a-4b3a-afce-3ac84289abc4")
 		(property "Reference" "R9"
 			(at 271.145 34.925 0)
@@ -12916,7 +12927,7 @@
 			)
 		)
 	)
-	(text "U9 PCA9306 (TI SCPS113): VREF1 = +3V3, VREF2 and EN\nfrom +5V through R7 200k with C17 100 pF (9.2.2.1);\n4.7k pull-ups on both sides (9.2.2.2). The two channels are\nidentical: SCL1/SCL2 carry SDA and SDA1/SDA2 SCL, as laid out."
+	(text "U9 PCA9306 (TI SCPS113): VREF1 = +3V3, VREF2 and EN\nfrom +5V through R7 200k with C17 100 pF (9.2.2.1);\n4.7k pull-ups R10/R11 to +3V3 (9.2.2.2). The two channels are\nidentical: SCL1/SCL2 carry SDA and SDA1/SDA2 SCL, as laid out."
 		(exclude_from_sim no)
 		(at 175.26 64.77 0)
 		(effects

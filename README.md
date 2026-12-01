@@ -76,7 +76,10 @@ while the Nano is in reset.
 | A4 / A5 | I2C_DAT / I2C_CLK | BREAD bus (J2), and J1 through the level shifter |
 
 J1 is a 3.3 V Qwiic port behind a PCA9306 level shifter, with 4.7k
-pull-ups on both sides. The board is two layers of 1 oz copper,
+pull-ups (R10, R11) on the 3.3 V side. R8 and R9, the 4.7k pull-ups
+from the BREAD bus to +5V, are fitted DNP: no other slice pulls the
+bus up, and four of these slices in parallel would sink 3.9 mA, past
+the 3 mA I2C limit. The board is two layers of 1 oz copper,
 1.6 mm thick.
 
 ## Installation
