@@ -7,6 +7,13 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "4-Channel Thermocouple (MAX31855K)")
+		(date "2026-11")
+		(rev "G3 r1")
+		(company "BREAD Slice")
+		(comment 1 "SLC_THRM_31855")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
@@ -10816,8 +10823,8 @@
 			)
 		)
 	)
-	(gr_text "BREAD Slice\nTemplate\nSLC_TEMP\n<version> <year>"
-		(at 126.066 104.035 270)
+	(gr_text "BREAD Slice\n4-Channel Thermocouple (MAX31855K)\nSLC_THRM_31855\nG3 r1 11-2026"
+		(at 135.5 42.6 0)
 		(layer "F.SilkS")
 		(uuid "5abfd3cf-8b82-409d-b0dd-ab0b45a460bd")
 		(effects
@@ -10825,7 +10832,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-			(justify left)
+			(justify left top)
 		)
 	)
 	(gr_text "+"

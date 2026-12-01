@@ -4,6 +4,13 @@
 	(generator_version "10.0")
 	(uuid "3b792caa-7ea1-4b6f-b0fe-829a434bd2a6")
 	(paper "A4")
+	(title_block
+		(title "4-Channel Thermocouple (MAX31855K)")
+		(date "2026-11")
+		(rev "G3 r1")
+		(company "BREAD Slice")
+		(comment 1 "SLC_THRM_31855")
+	)
 	(lib_symbols
 		(symbol "Device:FerriteBead_Small"
 			(pin_numbers
