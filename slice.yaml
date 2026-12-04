@@ -18,7 +18,7 @@ hardware:
     form_factor: nano
 interfaces:
   host:
-    address_default: 18
+    address_default: null
 metadata:
   tags:
   - temperature
