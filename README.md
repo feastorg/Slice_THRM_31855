@@ -72,7 +72,8 @@ while the Nano is in reset.
 | D7 | CS2 | channel 2, terminal J4 (T2) |
 | D8 | CS3 | channel 3, terminal J5 (T3) |
 | D9 | CS4 | channel 4, terminal J6 (T4) |
-| D5 | LED | WS2812B status LED (D1) |
+| D2 | E_STOP | bus pin 6 through R1 (1k); R12 (100k) pulls D2 low, so an open line reads stop |
+| D5 | LED | WS2812B-4020 status LED (D1) |
 | A4 / A5 | I2C_DAT / I2C_CLK | BREAD bus (J2), and J1 through the level shifter |
 
 J1 is a 3.3 V Qwiic port behind a PCA9306 level shifter, with 4.7k
