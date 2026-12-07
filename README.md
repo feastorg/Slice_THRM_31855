@@ -1,129 +1,79 @@
-<div align="center">
-  <!-- Title: -->
-  <a href="https://github.com/uwo-fast">
-    <img src="https://github.com/uwo-fast/.github/blob/main/branding/FAST%20Logo%20Orange%20on%20White%20Transparent.png" height="100">
-  </a>
-  <h2><a href="https://github.com/uwo-fast/Slice_THRM"> Slice THRM </a></h2>
-  <!-- Labels: -->
-  <!-- First row: -->
-  <a href="https://github.com/uwo-fast/.github/blob/main/collaborating.md">
-    <img src="https://img.shields.io/badge/Collaborators-Welcome-lightgreen" alt="Collaborators">
-  </a>
-  <a href="https://github.com/uwo-fast/.github/blob/main/contributing.md">
-    <img src="https://img.shields.io/badge/Contributions-Welcome-lightgreen" alt="Contributions">
-  </a>
-  <a href="https://www.appropedia.org/Category:FAST_literature_reviews">
-    <img src="https://img.shields.io/badge/Appropedia-Lit_Review-white" alt="Appropedia">
-  </a>
-  <a href="https://certification.oshwa.org/">
-    <img src="https://img.shields.io/badge/OSHWA-Incomplete-cc3300?style=flat-square" height="20" alt="OSHWA">
-    <!-- img src="https://img.shields.io/badge/OSHWA-Certified-darkgreen?style=flat-square" height="20" alt="OSHWA" -->       <!-- img src="https://img.shields.io/badge/OSHWA-Pending-darkorange?style=flat-square" height="20" alt="OSHWA" -->
-  </a>
-  <a href="https://osf.io/">
-    <img src="https://img.shields.io/badge/OSF-Project-lightblue" alt="OSF">
-  </a>
-  <a href="https://doi.org">
-    <img src="https://img.shields.io/badge/Paper-Unsubmitted-ff0066" alt="Paper">
-  </a>
-  <!-- Second row: -->
-  <br>
-  <a href="https://github.com/uwo-fast/Slice_THRM/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/uwo-fast/Slice_THRM" alt="License">
-  </a>
-  <a href="https://github.com/uwo-fast/Slice_THRM">
-    <img src="https://img.shields.io/github/repo-size/uwo-fast/Slice_THRM" alt="Repo Size">
-  </a>
-  <a href="https://github.com/uwo-fast/Slice_THRM/issues">
-    <img src="https://img.shields.io/github/issues/uwo-fast/Slice_THRM" alt="Issues">
-  </a>
-  <a href="https://github.com/uwo-fast/Slice_THRM/network/members">
-    <img src="https://img.shields.io/github/forks/uwo-fast/Slice_THRM?style=social" alt="Forks">
-  </a>
-  <a href="https://github.com/uwo-fast/Slice_THRM/stargazers">
-    <img src="https://img.shields.io/github/stars/uwo-fast/Slice_THRM?style=social" alt="Stars">
-  </a>
-  <!-- Short description: -->
-  <h3>Thermocouple Reader Slice for BREAD.</h3>
-</div>
+# 4-Channel Thermocouple, MAX31855K (THRM_31855)
 
+A BREAD Slice that reads four K-type thermocouples. Each channel is a
+MAX31855K cold-junction-compensated converter beside its screw terminal,
+on a 3.3 V rail from a MIC5225-3.3 LDO fed by the slice's +5V. The Nano
+reads them over hardware SPI through level shifters: a 74LVC245A takes SCK
+and CS1-CS4 down to 3.3 V and a 74AHCT1G125 brings SO back up to 5 V. 10k
+pull-ups hold CS1-CS4 high on the 5 V side, so every converter stays
+deselected while the Nano is in reset.
 
-## Introduction
-[Provide a brief introduction to the project, including the motivation and goals. Explain the significance and context of the research.]
+**Board:** S, 70 × 100 mm, 2 layers · **MCU:** Arduino Nano ·
+**Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-## Project Overview
-[Describe the project in more detail. This section can be split into subsections if necessary.]
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_THRM_31855/)
 
-## Hardware
+## Connections
 
-Four K-type thermocouple channels, each a MAX31855K beside its screw
-terminal (J3-J6 = T1-T4), on a 3.3 V rail from a MIC5225-3.3 LDO fed
-by the slice's +5V. The Arduino Nano talks to them over hardware SPI
-through level shifters: a 74LVC245A takes SCK and CS1-CS4 down to
-3.3 V and a 74AHCT1G125 brings SO back up to 5 V. 10k pull-ups hold
-CS1-CS4 high on the 5 V side, so every converter stays deselected
-while the Nano is in reset.
+Screw terminals on the front edge, top to bottom, then the Qwiic port:
 
-| Nano pin | Signal | Use |
-|---|---|---|
-| D13 | SCK | SPI clock to all four converters |
-| D12 | SO (MISO) | SPI data from the selected converter |
-| D11 | - | not used (the MAX31855K is read-only) |
+| Ref | Label on the board | What it carries |
+| --- | --- | --- |
+| J3 | T1 | channel 1: pin 1 T− (silk −), pin 2 T+ (silk +) |
+| J4 | T2 | channel 2: pin 1 T−, pin 2 T+ |
+| J5 | T3 | channel 3: pin 1 T−, pin 2 T+ |
+| J6 | T4 | channel 4: pin 1 T−, pin 2 T+ |
+| J1 | QWIIC (back silk) | 3.3 V Qwiic: pin 1 GND, pin 2 +3V3, pin 3 SDA, pin 4 SCL |
+
+J2 is the bus socket.
+
+J1 sits behind a PCA9306 level shifter (U9), with 4.7k pull-ups (R10, R11)
+on the 3.3 V side; U9's 5 V side takes its pull-up from the bus controller.
+R8 and R9, 4.7k pull-ups from the BREAD bus to +5V, are fitted DNP. The bus
+I2C level is not defined fleet-wide (bread-infra
+`spec/slice/slice-interface-1.md`, "Logic levels and pull-ups"). On the
+default stack, Loaf_x004 and a Raspberry Pi with no translation on the Loaf,
+the Pi's own pull-ups hold the bus at 3.3 V, and a 4.7k pull-up to +5V would
+lift the Pi's pins above 3.3 V. Four THRM slices fitted would also sink
+3.9 mA at VOL 0.4 V, past the 3 mA limit (TI SCPS113O §9.1.1). Fit R8 and R9
+only on a 5 V stack with no other pull-up.
+
+## Nano pin map
+
+| Pin | Net | Purpose |
+| --- | --- | --- |
+| D2 | E_STOP | E-stop input, LOW = stop; bus pin 6 through R1 (1k), R12 (100k) pulls D2 low, so an open line reads stop |
+| D3 | INT | bus pin 7 |
+| D4 | SYNC | bus pin 8 |
+| D5 | LED | WS2812B-4020 status LED (D1) |
 | D6 | CS1 | channel 1, terminal J3 (T1) |
 | D7 | CS2 | channel 2, terminal J4 (T2) |
 | D8 | CS3 | channel 3, terminal J5 (T3) |
 | D9 | CS4 | channel 4, terminal J6 (T4) |
-| D2 | E_STOP | bus pin 6 through R1 (1k); R12 (100k) pulls D2 low, so an open line reads stop |
-| D5 | LED | WS2812B-4020 status LED (D1) |
-| A4 / A5 | I2C_DAT / I2C_CLK | BREAD bus (J2), and J1 through the level shifter |
+| D11 | - | not used (the MAX31855K is read-only) |
+| D12 | SO (MISO) | SPI data from the selected converter |
+| D13 | SCK | SPI clock to all four converters |
+| A4 | I2C_DAT | bus pin 4, and J1 through U9 |
+| A5 | I2C_CLK | bus pin 3, and J1 through U9 |
 
-J1 is a 3.3 V Qwiic port behind a PCA9306 level shifter, with 4.7k
-pull-ups (R10, R11) on the 3.3 V side; U9's 5 V side takes its pull-up
-from the bus controller. R8 and R9, 4.7k pull-ups from the BREAD bus to
-+5V, are fitted DNP. The bus I2C level is not defined fleet-wide
-(bread-infra `spec/slice/slice-interface-1.md`, "Logic levels and
-pull-ups"). On the default stack, Loaf_x004 and a Raspberry Pi with no
-translation on the Loaf, the Pi's own pull-ups hold the bus at 3.3 V,
-and a 4.7k pull-up to +5V would lift the Pi's pins above 3.3 V. Four
-THRM slices fitted would also sink 3.9 mA at VOL 0.4 V, past the 3 mA
-limit (TI SCPS113O §9.1.1). Fit R8 and R9 only on a 5 V stack with no
-other pull-up. The board is two layers of 1 oz copper,
-1.6 mm thick.
+## Status
 
-## Installation
-[Provide instructions for installing any necessary software or hardware components.]
+- Built: not yet built. The silkscreen title reads "BREAD Slice / 4-Channel
+  Thermocouple (MAX31855K) / SLC_THRM_31855 / G3 r1 11-2026".
+- Tested: no bench records.
+- Known issues:
+  [#5](https://github.com/feastorg/Slice_THRM_31855/issues/5) (leftovers
+  after the core v1 round: buck values, input parts, capacitor part numbers
+  and packages, J1 placement),
+  [#6](https://github.com/feastorg/Slice_THRM_31855/issues/6) (the firmware
+  uses the MAX6675 library).
 
-## Usage
-[Explain how to use the project. Include examples and screenshots if applicable.]
+## Use
 
-### Basic Usage
-[Provide basic usage instructions.]
-
-### Advanced Usage
-[Provide advanced usage instructions, including any optional features or configurations.]
-
-## Documentation
-[Link to the detailed documentation if available. Provide instructions on how to access and navigate the documentation.]
-
-## Contributing
-[Explain how others can contribute to the project. Include guidelines for submitting issues, pull requests, and any coding standards.]
-
-### Code of Conduct
-[Link to the project's code of conduct if available.]
-
-## License
-[State the license under which the project is distributed. Include a link to the full license text.]
-
-## Acknowledgements
-[Acknowledge any contributors, collaborators, funding sources, or organizations that supported the project.]
-
-## Contact
-[Provide contact information for the project maintainer(s) or lead researcher(s). Include an email address or a link to a contact form.]
-
----
-
-<div align="center">
-  <p>
-    <img src="https://img.shields.io/badge/Developed_by-UWO--FAST-orange" alt="Developed by UWO-FAST">
-    <img src="https://img.shields.io/badge/Powered_by-Open_Source-blue" alt="Powered by Open Source">
-  </p>
-</div>
+Firmware: `firmware/` holds three sketches, `THRM.ino`, `THRM_I2C.ino` and
+`THRM_Logger.ino`. All three use the MAX6675 library, which does not read the
+MAX31855K's format ([#6](https://github.com/feastorg/Slice_THRM_31855/issues/6)),
+and none reads the e-stop yet. Firmware for this board must read the e-stop
+(D2) with no internal pull-up, as
+[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
+requires of a G3 board.
