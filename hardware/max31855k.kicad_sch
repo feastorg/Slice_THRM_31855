@@ -1074,7 +1074,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10nF"
+		(property "Value" "10n 50V C0G"
 			(at 136.525 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1085,7 +1085,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 134.62 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1108,6 +1108,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 134.62 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C0805C103J5GACTU"
 			(at 134.62 101.6 0)
 			(hide yes)
 			(show_name no)

@@ -8626,7 +8626,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10u 16V X5R"
 			(at 97.155 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8637,7 +8637,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 99.06 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -8660,6 +8660,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 99.06 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C2012X5R1C106K085AC"
 			(at 99.06 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -8994,7 +9005,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10u 16V X5R"
 			(at 131.445 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9005,7 +9016,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 129.54 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -9028,6 +9039,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 129.54 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C2012X5R1C106K085AC"
 			(at 129.54 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -12751,7 +12773,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100pF"
+		(property "Value" "100p 50V C0G"
 			(at 253.365 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12762,7 +12784,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 251.46 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -12785,6 +12807,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 251.46 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C0805C101J5GACTU"
 			(at 251.46 27.94 0)
 			(hide yes)
 			(show_name no)
