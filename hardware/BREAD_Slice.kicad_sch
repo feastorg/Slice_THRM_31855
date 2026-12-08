@@ -7069,6 +7069,17 @@
 				)
 			)
 		)
+		(property "MPN" "PPTC101LGBN-RC"
+			(at 60.96 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "483dd64e-74ad-4e0b-8c97-c0bda14b5bdc")
 		)
@@ -7754,6 +7765,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 31.75 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AP63205WU-7"
 			(at 31.75 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8461,6 +8483,17 @@
 				)
 			)
 		)
+		(property "MPN" "WS2812B-4020"
+			(at 48.26 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "153d0834-fa82-4fd2-a35d-e0d92a809c8b")
 		)
@@ -8952,6 +8985,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 114.3 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MIC5225-3.3YM5-TR"
 			(at 114.3 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -9696,6 +9740,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 167.64 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC245APWR"
 			(at 167.64 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -11460,6 +11515,17 @@
 				)
 			)
 		)
+		(property "MPN" "SN74AHCT1G125DBVR"
+			(at 167.64 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "870ee7f9-050c-46ef-8e3b-8850c4cbc72b")
 		)
@@ -12307,6 +12373,17 @@
 				)
 			)
 		)
+		(property "MPN" "PCA9306D,118"
+			(at 229.87 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "96a1c54f-0b4e-4764-bc55-976c20d45eab")
 		)
@@ -12394,6 +12471,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 185.42 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SM04B-SRSS-TB(LF)(SN)"
 			(at 185.42 45.72 0)
 			(hide yes)
 			(show_name no)
