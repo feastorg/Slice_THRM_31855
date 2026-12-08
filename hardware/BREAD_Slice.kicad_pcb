@@ -1343,6 +1343,19 @@
 				)
 			)
 		)
+		(property "MPN" "PPTC101LGBN-RC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53351743-61a0-46ed-8970-e1fef4d62c85")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/00000000-0000-0000-0000-00005fe6b3c7")
 		(sheetname "Root")
@@ -2648,6 +2661,19 @@
 				)
 			)
 		)
+		(property "MPN" "282834-2"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ff486df-5281-410c-84e5-7074f74f0e35")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/4d7e3ed5-574d-418d-8ca6-bce29c8d90fd/5fbd9b21-fbf5-4e35-8419-0bff7794e0a4")
 		(sheetname "MAX31855K")
@@ -3426,6 +3452,19 @@
 				)
 			)
 		)
+		(property "MPN" "282834-2"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69ebeb32-7642-4b5c-863a-cc1bd05844d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/d3688754-9641-416e-b648-ef9120105274/5fbd9b21-fbf5-4e35-8419-0bff7794e0a4")
 		(sheetname "MAX31855K2")
@@ -3777,6 +3816,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5aab5332-a37d-4a10-92f1-04cb5b533a06")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "282834-2"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "29be15c0-6ddd-4684-8b6d-9067f2c464a5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4583,6 +4635,18 @@
 				)
 			)
 		)
+		(property "MPN" "WS2812B-4020"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8977a0ad-f728-4bd0-9743-7100370e8197")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/dd2978b6-62bd-4ba7-ace9-f330b52df6d7")
 		(sheetname "Root")
 		(sheetfile "BREAD_Slice.kicad_sch")
@@ -4766,6 +4830,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c2a4771a-6a70-4383-b097-acc8b20c1f7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "282834-2"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f98ececb-8fa7-4b9d-b2c4-ddaabbd6991b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5622,6 +5699,18 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "MIC5225-3.3YM5-TR"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c5b44643-09f3-4ded-abd1-a24b9a803eb1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
 		(property "KiLib_Generator" "package/gullwing"
 			(at 0 0 270)
 			(layer "B.SilkS")
@@ -6344,6 +6433,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e1ad4af7-e312-49a7-a170-8ab0a7dba823")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SM04B-SRSS-TB(LF)(SN)"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d99632de-3468-462b-aa79-501f1a928a8e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7549,6 +7651,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "MAX31855KASA+T"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4a92d391-bd68-4fdb-8694-4b5b5da16115")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm*")
 		(path "/4d7e3ed5-574d-418d-8ca6-bce29c8d90fd/fea6b3e0-7da7-4baa-ba5d-1006cf9b6b5e")
 		(sheetname "MAX31855K")
@@ -8185,6 +8301,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1e2a1eb8-65c8-4f8b-b5e5-6c2598504267")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "AP63205WU-7"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f0f4f89f-b8ec-4db0-a61d-9ade5a2ecd37")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9957,6 +10086,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "MAX31855KASA+T"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c9737598-b98e-4fe3-959e-3fac98f1c167")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm*")
 		(path "/d893cc2b-26ba-47f0-9c99-62381596d841/fea6b3e0-7da7-4baa-ba5d-1006cf9b6b5e")
 		(sheetname "MAX31855K1")
@@ -10254,6 +10397,18 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "d18a828b-28bd-4dbe-9043-876c36ddddd6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "PCA9306D,118"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "aa8c11dd-4eab-43bf-89c4-1fac7ec63fed")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10948,6 +11103,18 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "88e57a34-76bd-499d-a48f-5bda7c2a5cc3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "SN74AHCT1G125DBVR"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c5ba79c6-b43a-45d3-b198-a3623a0eec55")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12509,6 +12676,18 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "SN74LVC245APWR"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "007cf23d-a96b-4766-93a5-1e08a3360949")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
 		(property "KiLib_Generator" "package/gullwing"
 			(at 0 0 270)
 			(layer "B.SilkS")
@@ -13921,6 +14100,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "MAX31855KASA+T"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0193309d-ead0-45c0-a8ad-f1eed155858d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm*")
 		(path "/d3688754-9641-416e-b648-ef9120105274/fea6b3e0-7da7-4baa-ba5d-1006cf9b6b5e")
 		(sheetname "MAX31855K2")
@@ -14221,6 +14414,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "8eed53bb-8a58-45fa-b7c6-40b19f2accde")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "MAX31855KASA+T"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c9e9964a-7b92-4493-be03-25d31bb08237")
 			(effects
 				(font
 					(size 1.27 1.27)
