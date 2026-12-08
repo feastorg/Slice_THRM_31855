@@ -1075,14 +1075,13 @@
 			)
 		)
 		(property "Value" "10n 50V C0G"
-			(at 136.525 102.87 0)
+			(at 134.62 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
