@@ -11,7 +11,7 @@ deselected while the Nano is in reset.
 **Board:** S, 70 × 100 mm, 2 layers · **MCU:** Arduino Nano ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_THRM_31855/)
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_THRM_31855/)
 
 ## Connections
 
