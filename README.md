@@ -2,7 +2,7 @@
 
 A BREAD Slice that reads four K-type thermocouples. Each channel is a
 MAX31855K cold-junction-compensated converter beside its screw terminal,
-on a 3.3 V rail from a MIC5225-3.3 LDO fed by the slice's +5V. The Nano
+on a 3.3 V rail from an AP2112K-3.3 LDO fed by the slice's +5V. The Nano
 reads them over hardware SPI through level shifters: a 74LVC245A takes SCK
 and CS1-CS4 down to 3.3 V and a 74AHCT1G125 brings SO back up to 5 V. 10k
 pull-ups hold CS1-CS4 high on the 5 V side, so every converter stays
