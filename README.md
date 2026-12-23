@@ -64,20 +64,35 @@ only on a 5 V stack with no other pull-up.
   hand parts; a break-off tab sits partly in front of D1.
   Hold J1 while snapping: the other tab sits in front of its mounting pad next
   to pin 4 (SCL).
-- Tested: no bench records.
+- Tested: no bench records, and the firmware has not run on a board. Its
+  decoding, channel order and fault handling have host tests (see Use).
 - Known issues:
   [#5](https://github.com/feastorg/Slice_THRM_31855/issues/5) (leftovers
   after the core v1 round: buck values, input parts, capacitor part numbers
-  and packages, J1 placement),
-  [#6](https://github.com/feastorg/Slice_THRM_31855/issues/6) (the firmware
-  uses the MAX6675 library).
+  and packages, J1 placement).
 
 ## Use
 
-Firmware: `firmware/` holds three sketches, `THRM.ino`, `THRM_I2C.ino` and
-`THRM_Logger.ino`. All three use the MAX6675 library, which does not read the
-MAX31855K's format ([#6](https://github.com/feastorg/Slice_THRM_31855/issues/6)),
-and none reads the e-stop yet. Firmware for this board must read the e-stop
-(D2) with no internal pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
+`make -C test/host` runs its host tests, after `pio pkg install`.
+
+- **Serial**, 115200 baud, every 300 ms: the four temperatures in °C, then the
+  four fault codes, for example `25.25, nan, 20.00, 19.75, 0, 1, 0, 0`.
+- **I2C**, address 18 (build with `-DI2C_ADR=` for another): a read returns one
+  little-endian float per enabled channel, NaN for a channel with a fault. The
+  fault codes are on serial only. This is not CRUMBS: the contracts have no
+  thermocouple family yet.
+- **Enables:** a four-byte I2C write (0 = off) or a serial line such as
+  `1,1,0,1` picks the channels an I2C read returns. All are on after a reset.
+- **Status LED:** blue for the first second, then green, or red while the
+  e-stop (D2) is LOW. The board drives no outputs, so readings go on through a
+  stop.
+
+A channel with a fault never shows a temperature. The codes add up:
+
+| Code | Means |
+| --- | --- |
+| 1 | thermocouple open |
+| 2 | thermocouple shorted to GND |
+| 4 | thermocouple shorted to VCC |
+| 128 | no valid frame: converter missing or unpowered, or SCK, CS or SO broken |
