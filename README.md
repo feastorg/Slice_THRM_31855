@@ -90,6 +90,10 @@ Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
 - **Status LED:** blue for the first second, then green, or red while the
   e-stop (D2) is LOW. The board drives no outputs, so readings go on through a
   stop.
+- **Watchdog:** a 1 s hardware watchdog resets the Nano if the loop hangs. This
+  needs a Nano with the "New Bootloader" (optiboot). The old bootloader
+  (ATmegaBOOT) leaves the watchdog running after the reset, so the Nano keeps
+  resetting until its power is cycled.
 
 A channel with a fault never shows a temperature. The codes add up:
 
@@ -99,3 +103,22 @@ A channel with a fault never shows a temperature. The codes add up:
 | 2 | thermocouple shorted to GND |
 | 4 | thermocouple shorted to VCC |
 | 128 | no valid frame: converter missing or unpowered, or SCK, CS or SO broken |
+
+### Coming from the old sketches
+
+This firmware replaces three sketches for the MAX6675 library, which are still
+in the [history](https://github.com/feastorg/Slice_THRM_31855/tree/9cd1ee64e0c2a51af27aabee214d31f82a949c2b/firmware).
+What changes for a program written for one of them:
+
+- **`THRM.ino`**: the serial line has eight values, not four: the fault codes
+  follow the temperatures. There is no `MAX31855 test` line at start. An enable
+  line answers `OK` or `ERR: want 1,1,0,1` once, not `Got it!` four times. The
+  I2C address (18) and the float reply are the same. Its I2C enables never
+  worked: each byte went into one byte of a float, so a write of 0s and 1s
+  turned all four channels off.
+- **`THRM_I2C.ino`**: it answered at address 13, one float for the channel number
+  written before each read, with serial at 9600 baud. Read address 18 instead
+  and take all four floats; a channel number written there is ignored.
+- **`THRM_Logger.ino`**: there is no SD logging, no `Time [s],Temp 1,...` CSV and
+  no 9600 baud output. It used D3, D4, D5 and D10, which this board wires to
+  INT, SYNC, the status LED and nothing. Log the serial line on the computer.
