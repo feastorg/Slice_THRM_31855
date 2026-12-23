@@ -60,6 +60,10 @@ only on a 5 V stack with no other pull-up.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / 4-Channel
   Thermocouple (MAX31855K) / SLC_THRM_31855 / G3 r1 11-2026".
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
+  Hold J1 while snapping: the other tab sits in front of its mounting pad next
+  to pin 4 (SCL).
 - Tested: no bench records.
 - Known issues:
   [#5](https://github.com/feastorg/Slice_THRM_31855/issues/5) (leftovers
