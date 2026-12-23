@@ -5,8 +5,9 @@
 //   25.25, nan, 20.00, 19.75, 0, 1, 0, 0
 //
 // I2C: a read returns one little-endian float per enabled channel, NaN for a
-// channel with a fault. A write of four bytes enables (not 0) or disables (0)
-// channels 1 to 4; so does "1,1,0,1" on serial. All start enabled.
+// channel with a fault. A write of four bytes, each 0 or 1 and not all 0,
+// disables (0) or enables (1) channels 1 to 4; so does "1,1,0,1" on serial,
+// which also takes all 0. All start enabled.
 #include <Arduino.h>
 #include <SPI.h>
 #include <Wire.h>
@@ -85,10 +86,17 @@ static void onRequest()
 
 static void onReceive(int count)
 {
-    // Any other length, such as a bus scan's empty write, changes nothing.
+    // Any other write changes nothing. That covers an address probe's empty
+    // write and every CRUMBS frame without a payload: a scan's is 00 00 00 00,
+    // and in the others the type, the opcode or the CRC is above 1.
+    uint8_t b[CHANNELS];
+    uint8_t all = 0;
     if (count == CHANNELS)
         for (uint8_t ch = 0; ch < CHANNELS; ch++)
-            enabled[ch] = Wire.read();
+            all |= b[ch] = Wire.read();
+    if (all == 1)
+        for (uint8_t ch = 0; ch < CHANNELS; ch++)
+            enabled[ch] = b[ch];
     while (Wire.available())
         Wire.read();
 }

@@ -82,8 +82,11 @@ Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
   little-endian float per enabled channel, NaN for a channel with a fault. The
   fault codes are on serial only. This is not CRUMBS: the contracts have no
   thermocouple family yet.
-- **Enables:** a four-byte I2C write (0 = off) or a serial line such as
-  `1,1,0,1` picks the channels an I2C read returns. All are on after a reset.
+- **Enables:** a four-byte I2C write, one byte per channel (0 = off, 1 = on), or
+  a serial line such as `1,1,0,1` picks the channels an I2C read returns. All
+  are on after a reset. An I2C write of four zeros is ignored, because a
+  [CRUMBS](https://github.com/feastorg/CRUMBS) bus scan sends exactly that, and
+  so is one with any byte above 1. Only serial (`0,0,0,0`) turns all four off.
 - **Status LED:** blue for the first second, then green, or red while the
   e-stop (D2) is LOW. The board drives no outputs, so readings go on through a
   stop.

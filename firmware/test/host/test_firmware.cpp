@@ -35,6 +35,20 @@ static void run(int ms)
         loop();
     }
 }
+// A CRUMBS frame with no payload: type, opcode, length 0, CRC-8 (polynomial
+// 0x07, initial value 0).
+static std::string emptyFrame(uint8_t type, uint8_t opcode)
+{
+    const uint8_t head[3] = {type, opcode, 0};
+    uint8_t crc = 0;
+    for (uint8_t b : head)
+    {
+        crc ^= b;
+        for (int i = 0; i < 8; i++)
+            crc = crc & 0x80 ? crc << 1 ^ 0x07 : crc << 1;
+    }
+    return std::string((const char *)head, 3) + (char)crc;
+}
 static std::string sendLine(const char *s)
 {
     Serial.out.clear();
@@ -103,13 +117,38 @@ int main()
     CHECK(Wire.hostRead().size() == 4 && at(Wire.hostRead(), 0) == -1.0f);
     Wire.hostWrite("");                    // a bus scan
     Wire.hostWrite(std::string("\1\1", 2)); // too short
+    Wire.hostWrite(std::string("\1\1\1\1\1", 5)); // too long
     CHECK(Wire.hostRead().size() == 4);
     CHECK(Wire.available() == 0);
+    // A CRUMBS scan writes an all-zero frame. No CRUMBS frame without a payload
+    // is an enable write.
+    CHECK(emptyFrame(0, 0) == std::string(4, '\0'));
+    CHECK((uint8_t)emptyFrame(1, 0)[3] == 0x6B);
+    int changed = 0;
+    for (int f = 0; f < 0x10000; f++)
+    {
+        Wire.hostWrite(emptyFrame(f >> 8, f & 0xFF));
+        const std::string left = Wire.hostRead();
+        if (left.size() != 4 || at(left, 0) != -1.0f)
+        {
+            changed++;
+            Wire.hostWrite(std::string("\0\0\1\0", 4));
+        }
+    }
+    printf("CRUMBS frames without a payload that changed the enables: %d of 65536\n", changed);
+    CHECK(changed == 0);
+    Wire.hostWrite(std::string("\1\0\2\0", 4)); // neither 0 nor 1
+    CHECK(Wire.hostRead().size() == 4);
+    CHECK(Wire.available() == 0);
+    Wire.hostWrite(std::string("\1\1\1\1", 4));
+    CHECK(Wire.hostRead().size() == 16);
     CHECK(sendLine("1,0,0,1\r\n") == "OK\r\n");
     CHECK(Wire.hostRead().size() == 8 && at(Wire.hostRead(), 0) == 25.25f);
     for (const char *bad : {"1,1,1\n", "1,1,1,1,1\n", "1,1,1,2\n", "\n", "1 1 1 1\n", "1,1,1,1aaaaaaaaaaaa\n"})
         CHECK(sendLine(bad)[0] == 'E');
     CHECK(Wire.hostRead().size() == 8);
+    CHECK(sendLine("0,0,0,0\n") == "OK\r\n");
+    CHECK(Wire.hostRead().empty());
 
     // The e-stop shows on the LED, and readings go on.
     CHECK(bsc_host_led_frame[1] == 50 && bsc_host_led_frame[0] == 0);
