@@ -23,3 +23,5 @@ tests after `pio pkg install`. CI runs both.
    about 100 °C at sea level, each within the limits in the
    [README](https://github.com/feastorg/Slice_THRM_31855#accuracy). A reading
    that falls as the probe warms means T+ and T- are swapped.
+6. Repeat the ice water on every channel after 30 minutes in the closed case, with the
+   Qwiic load connected, for the correction in the README.
