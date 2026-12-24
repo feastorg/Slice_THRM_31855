@@ -27,5 +27,6 @@ R2-R5 hold CS1-CS4 high while the Nano is in reset.
 ## Bus
 
 I2C (A4, A5) goes to the bus socket J2 directly and to the Qwiic port J1
-through U9 (PCA9306). The bus e-stop line reaches D2; the board drives no
-outputs, so a stop only turns the LED red.
+through U9 (PCA9306). The bus e-stop line reaches D2 through the buffer U10
+(74LVC1G17), which the Nano cannot drive back; the board drives no outputs, so
+a stop only turns the LED red.
