@@ -5399,12 +5399,6 @@
 		(color 0 0 0 0)
 		(uuid "d6d866f1-57f4-4af8-a087-8de987968ad1")
 	)
-	(junction
-		(at 21.59 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f2293638-643d-4ffb-a78f-1e7221caf30a")
-	)
 	(no_connect
 		(at 53.34 162.56)
 		(uuid "03c7f780-fc1b-487a-b30d-567d6c09fdc8")
@@ -5547,16 +5541,6 @@
 			(type default)
 		)
 		(uuid "1f416f0c-89e3-42de-9b18-ec4176266ae1")
-	)
-	(wire
-		(pts
-			(xy 21.59 100.33) (xy 21.59 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24442b89-214b-454b-9c0f-9fdc144e882e")
 	)
 	(wire
 		(pts
@@ -5777,16 +5761,6 @@
 			(type default)
 		)
 		(uuid "8db86928-6256-4225-ba97-eac18bd65d52")
-	)
-	(wire
-		(pts
-			(xy 21.59 100.33) (xy 24.13 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92880a7b-6f6d-4d54-a99b-3a1275056cbd")
 	)
 	(wire
 		(pts
@@ -6037,16 +6011,6 @@
 			(type default)
 		)
 		(uuid "fe6aa6f0-dc24-47e0-9126-98329643cb57")
-	)
-	(wire
-		(pts
-			(xy 21.59 91.44) (xy 21.59 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fecbd75c-e3f0-4a4a-91f0-d998f61d41a3")
 	)
 	(polyline
 		(pts
@@ -16338,7 +16302,7 @@
 		)
 		(uuid "386fd39f-dfb0-47b3-8b70-250426101ecf")
 	)
-	(text "DNP by default (template build option B): D2, C19 and C20\nfeed the Nano VIN from +12V. Fit them only with the buck\n(U1, L1, C1-C4) left off: the Nano regulator then feeds +5V."
+	(text "DNP by default (template build option B): D2, C19 and C20\nfeed the Nano VIN from +12V. Fit them only with the buck\n(U1, L1, C1-C4, R13, R14) left off: the Nano regulator then feeds +5V."
 		(exclude_from_sim no)
 		(at 293.37 210.82 0)
 		(effects
@@ -16445,6 +16409,382 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 17.78 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d5a43a7b-18b1-4096-8176-93ce9dea3ab5")
+		(property "Reference" "R13"
+			(at 19.304 95.885 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 19.304 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 17.78 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 17.78 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Enables the buck from the +12V bus"
+			(at 17.78 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1003T5E"
+			(at 17.78 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C149504"
+			(at 17.78 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63afcb89-5a91-4f7a-851f-ba2fa3cf4138")
+		)
+		(pin "2"
+			(uuid "da952af8-8345-490a-a804-7f93091116dc")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 17.78 97.79) (xy 17.78 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "780d299a-5380-405e-af91-8a6f38b217db")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 17.78 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5ae3a94b-d8de-48ea-81df-8cc631d554ba")
+		(property "Reference" "R14"
+			(at 19.304 101.854 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "18k"
+			(at 19.304 103.886 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 17.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 17.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Keeps the buck off below about 7 V on the bus"
+			(at 17.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1802T5E"
+			(at 17.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17506"
+			(at 17.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7ae15dce-8eee-47aa-b3c7-c9731b3d3207")
+		)
+		(pin "2"
+			(uuid "248d13e3-1dc1-4d71-8940-e3bbcf9f8c89")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 21.59 91.44) (xy 21.59 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9ee0896-0bea-43aa-a6a9-12fd764db8bd")
+	)
+	(wire
+		(pts
+			(xy 21.59 92.71) (xy 21.59 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac77ff4a-f9bf-4e8e-be91-d93d1e8a280e")
+	)
+	(junction
+		(at 21.59 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e79a184f-19b8-4f9e-82f0-58c06e462d11")
+	)
+	(wire
+		(pts
+			(xy 21.59 92.71) (xy 17.78 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "976b49db-69d9-4b60-80e1-eee6b46ebbb3")
+	)
+	(wire
+		(pts
+			(xy 17.78 100.33) (xy 24.13 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a4e2922-0391-4b89-8d43-a1199900b2c5")
+	)
+	(label "BUCK_EN"
+		(at 17.78 100.33 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "8462d90d-4b1f-4afb-aa99-de7857a4e585")
+	)
+	(junction
+		(at 17.78 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9969b1c7-9373-41d0-9667-4b59b6c88a44")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 17.78 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4205f00b-4efc-4430-b243-641667d4c250")
+		(property "Reference" "#PWR530"
+			(at 17.78 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 17.78 110.998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 17.78 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 17.78 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 17.78 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1038b5a0-6ba5-4582-be97-b58d42f90112")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR530")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 17.78 105.41) (xy 17.78 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "401e4fc9-fb5c-4358-8ead-0652a70942b6")
+	)
+	(text "EN: on at 7.6 V, off at\n6.7 V. Keeps the buck off\nwhen only USB feeds +5V:\ndo not join EN to VIN."
+		(exclude_from_sim no)
+		(at 16.51 121.92 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "89141108-c61f-41f9-9296-9215fdf2d477")
 	)
 	(sheet_instances
 		(path "/"
