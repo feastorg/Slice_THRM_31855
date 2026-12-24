@@ -33,6 +33,10 @@ J2 is the bus socket.
 drives T− itself, and its data sheet (19-5793 Rev 5, p. 7) says not to connect
 T− to GND. A grounded probe, or a bare bead on grounded metal, does that.
 
+**In a tank, a grounded junction or a bare bead joins the water to the Loaf's ground,**
+as the probes of AQPH, AQOR, AQEC and AQDO do. Current through the water then upsets
+their readings. Use insulated junctions there.
+
 **A shorted pair is not a fault.** If T+ and T− touch in the cable or at the
 terminal, the channel reads the temperature at that point, with code 0. A
 channel that follows the room while its probe is hot is shorted.
@@ -97,6 +101,9 @@ Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
   little-endian float per enabled channel, NaN for a channel with a fault. The
   fault codes are on serial only. This is not CRUMBS: the contracts have no
   thermocouple family yet.
+- **Do not run it beside an unchanged Slice_VCDC,** which also defaults to address 18.
+  They answer together, and the controller reads a mix of the two that can look like a
+  number. Change VCDC's `I2C_ADR` to 17.
 - **Enables:** a four-byte I2C write, one byte per channel (0 = off, 1 = on), or
   a serial line such as `1,1,0,1` picks the channels an I2C read returns. All
   are on after a reset. An I2C write of four zeros is ignored, because a
