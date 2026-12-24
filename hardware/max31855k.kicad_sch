@@ -985,7 +985,8 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 109.22 101.6 180)
+		(at 109.22 99.06 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1775,7 +1776,7 @@
 		)
 		(uuid "d0a7a615-da5a-48a1-b359-e4989049159d")
 	)
-	(text "Thermocouple input (Maxim 19-5793 Rev 5):\n- 10 nF ceramic across T+/T- at the pins, as p.11 asks.\n- T- is not grounded (p.7, \"Do not connect to GND\").\n- 0.1 uF ceramic at VCC (p.11); VCC 3.0-3.6 V (p.2).\n- The die is the cold junction: on the board the converter\n  sits beside its terminal, away from heat sources (p.9).\n- SCK, CS and SO are 3.3 V; the root sheet shifts them\n  to and from the 5 V Nano."
+	(text "Thermocouple input (Maxim 19-5793 Rev 5):\n- 10 nF ceramic across T+/T- at the pins, as p.11 asks.\n- T- is not grounded (p.7, \"Do not connect to GND\").\n- So insulated (ungrounded) junctions only, on every channel.\n- 0.1 uF ceramic at VCC (p.11); VCC 3.0-3.6 V (p.2).\n- The die is the cold junction: on the board the converter\n  sits beside its terminal, away from heat sources (p.9).\n- SCK, CS and SO are 3.3 V; the root sheet shifts them\n  to and from the 5 V Nano."
 		(exclude_from_sim no)
 		(at 109.22 124.46 0)
 		(effects
