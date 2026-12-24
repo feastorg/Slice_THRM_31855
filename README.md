@@ -15,20 +15,34 @@ deselected while the Nano is in reset.
 
 ## Connections
 
-Screw terminals on the front edge, top to bottom, then the Qwiic port:
+Screw terminals on the front edge, top to bottom, then the Qwiic port. The
+silkscreen marks T+ and T− beside each. Pin 1, the lower pin, is T+, as on
+Slice_THRM_31856:
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J3 | T1 | channel 1: pin 1 T− (silk −), pin 2 T+ (silk +) |
-| J4 | T2 | channel 2: pin 1 T−, pin 2 T+ |
-| J5 | T3 | channel 3: pin 1 T−, pin 2 T+ |
-| J6 | T4 | channel 4: pin 1 T−, pin 2 T+ |
+| J3 | T1+ / T1- | channel 1: pin 1 T+, pin 2 T− |
+| J4 | T2+ / T2- | channel 2: pin 1 T+, pin 2 T− |
+| J5 | T3+ / T3- | channel 3: pin 1 T+, pin 2 T− |
+| J6 | T4+ / T4- | channel 4: pin 1 T+, pin 2 T− |
 | J1 | QWIIC (back silk) | 3.3 V Qwiic: pin 1 GND, pin 2 +3V3, pin 3 SDA, pin 4 SCL |
 
 J2 is the bus socket.
 
+**Use insulated (ungrounded) junctions only, on every channel.** The MAX31855K
+drives T− itself, and its data sheet (19-5793 Rev 5, p. 7) says not to connect
+T− to GND. A grounded probe, or a bare bead on grounded metal, does that.
+
+**A shorted pair is not a fault.** If T+ and T− touch in the cable or at the
+terminal, the channel reads the temperature at that point, with code 0. A
+channel that follows the room while its probe is hot is shorted.
+
 J1 sits behind a PCA9306 level shifter (U9), with 4.7k pull-ups (R10, R11)
 on the 3.3 V side; U9's 5 V side takes its pull-up from the bus controller.
+The Qwiic device's current comes from U6 (AP2112K-3.3), which also feeds U7
+and the four converters. Keep the total on +3V3 under about 240 mA: U6 is
+rated 600 mA, but dropping 5 V to 3.3 V in SOT-23-5 (184 °C/W) takes it to
+125 °C at 240 mA and 50 °C ambient.
 R8 and R9, 4.7k pull-ups from the BREAD bus to +5V, are fitted DNP. The bus
 I2C level is not defined fleet-wide (bread-infra
 `spec/slice/slice-interface-1.md`, "Logic levels and pull-ups"). On the
@@ -60,16 +74,17 @@ only on a 5 V stack with no other pull-up.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / 4-Channel
   Thermocouple (MAX31855K) / SLC_THRM_31855 / G3 r1 11-2026".
-- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+- Assembly: JLC places the back side only. Solder by hand, front: A1, D1,
+  J2-J6, R1 and R12. The wire openings of J3-J6 face the board edge.
+  Snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
   Hold J1 while snapping: the other tab sits in front of its mounting pad next
   to pin 4 (SCL).
 - Tested: no bench records, and the firmware has not run on a board. Its
   decoding, channel order and fault handling have host tests (see Use).
 - Known issues:
-  [#5](https://github.com/feastorg/Slice_THRM_31855/issues/5) (leftovers
-  after the core v1 round: buck values, input parts, capacitor part numbers
-  and packages, J1 placement).
+  [#5](https://github.com/feastorg/Slice_THRM_31855/issues/5) (J1 sits on
+  the bottom edge, and C17's ground pad has one thermal spoke).
 
 ## Use
 
@@ -104,6 +119,32 @@ A channel with a fault never shows a temperature. The codes add up:
 | 2 | thermocouple shorted to GND |
 | 4 | thermocouple shorted to VCC |
 | 128 | no valid frame: converter missing or unpowered, or SCK, CS or SO broken |
+
+### Accuracy
+
+The MAX31855K turns voltage into temperature with one straight line,
+41.276 µV/°C, and the firmware prints what the chip sends. A type K
+thermocouple is not that straight. This is the error of the line alone, from
+the NIST ITS-90 type K table with the board at 25 °C (positive reads high):
+
+| True temperature, °C | Reads off by, °C |
+| --- | --- |
+| -200 | +58 |
+| -100 | +15 |
+| 0 | +1 |
+| 100 | 0 |
+| 200 | -2 |
+| 300 | -3.5 |
+| 500 | +1 |
+| 700 | +6.5 |
+| 900 | +5 |
+| 1000 | +1 |
+| 1200 | -16 |
+| 1300 | -30 |
+
+Add the chip's own limits, ±2 °C (±4 °C above 700 °C), ±2 °C for the cold
+junction, and the probe's tolerance. To take the line out, correct the
+readings on the computer. Slice_THRM_31856 linearises in the converter.
 
 ### Coming from the old sketches
 
