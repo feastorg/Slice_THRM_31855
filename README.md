@@ -100,6 +100,11 @@ only on a 5 V stack with no other pull-up.
 Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
 `make -C test/host` runs its host tests, after `pio pkg install`.
 
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
 - **Serial**, 115200 baud, every 300 ms: the four temperatures in °C, then the
   four fault codes, for example `25.25, nan, 20.00, 19.75, 0, 1, 0, 0`.
 - **I2C**, address 18 (build with `-DI2C_ADR=` for another): a read returns one
