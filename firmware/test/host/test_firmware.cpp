@@ -73,7 +73,7 @@ int main()
     CHECK(hostMode[2] == INPUT);
     for (int p = 6; p <= 9; p++)
         CHECK(hostMode[p] == OUTPUT && hostLevel[p] == HIGH);
-    CHECK(hostWdtOn);
+    CHECK(hostWdtWentOff && hostWdtOn);
     CHECK(Wire.address == 18);
     CHECK(isnan(at(Wire.hostRead(), 0))); // no reading yet is not a temperature
 

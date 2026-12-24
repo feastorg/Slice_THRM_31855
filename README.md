@@ -90,10 +90,11 @@ Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
 - **Status LED:** blue for the first second, then green, or red while the
   e-stop (D2) is LOW. The board drives no outputs, so readings go on through a
   stop.
-- **Watchdog:** a 1 s hardware watchdog resets the Nano if the loop hangs. This
-  needs a Nano with the "New Bootloader" (optiboot). The old bootloader
-  (ATmegaBOOT) leaves the watchdog running after the reset, so the Nano keeps
-  resetting until its power is cycled.
+- **Watchdog:** a 1 s hardware watchdog resets the Nano if the loop hangs. It
+  works with the "New Bootloader" (optiboot) and with no bootloader. With the
+  old one (ATmegaBOOT) the Nano may keep resetting before it reaches the
+  firmware, until its power is cycled: I read that in the bootloader's source and
+  have not tested it.
 
 A channel with a fault never shows a temperature. The codes add up:
 
