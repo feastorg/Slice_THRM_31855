@@ -29,6 +29,9 @@ Slice_THRM_31856:
 
 J2 is the bus socket.
 
+**Thermocouples only. Never connect 12 or 24 V:** each terminal goes straight into its
+converter, which takes 3.6 V at most (its supply plus 0.3 V).
+
 **Use insulated (ungrounded) junctions only, on every channel.** The MAX31855K
 drives T− itself, and its data sheet (19-5793 Rev 5, p. 7) says not to connect
 T− to GND. A grounded probe, or a bare bead on grounded metal, does that.
@@ -40,6 +43,8 @@ their readings. Use insulated junctions there.
 **A shorted pair is not a fault.** If T+ and T− touch in the cable or at the
 terminal, the channel reads the temperature at that point, with code 0. A
 channel that follows the room while its probe is hot is shorted.
+
+**Swapped T+ and T− are not a fault either.** The reading then falls as the probe warms.
 
 J1 sits behind a PCA9306 level shifter (U9), with 4.7k pull-ups (R10, R11)
 on the 3.3 V side; U9's 5 V side takes its pull-up from the bus controller.
@@ -152,6 +157,12 @@ the NIST ITS-90 type K table with the board at 25 °C (positive reads high):
 Add the chip's own limits, ±2 °C (±4 °C above 700 °C), ±2 °C for the cold
 junction, and the probe's tolerance. To take the line out, correct the
 readings on the computer. Slice_THRM_31856 linearises in the converter.
+
+**The converters are warmer than their terminals, so readings are high,** by an estimated
+0.5 to 2.5 °C: more on the lower channels and with a load on the Qwiic port. It is a heat
+model's figure, not a measurement. Check each channel in
+ice water after 30 minutes in the closed case, with the Qwiic load connected. The line
+alone gives +1 °C there; subtract what is above that from every reading.
 
 ### Coming from the old sketches
 
