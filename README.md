@@ -65,7 +65,7 @@ only on a 5 V stack with no other pull-up.
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | E_STOP | E-stop input, LOW = stop; bus pin 6 through R1 (1k), R12 (100k) pulls D2 low, so an open line reads stop |
+| D2 | E_STOP | E-stop input, LOW = stop; bus pin 6, R1 (1k), R12 (100k) to GND, so an open line reads stop; through the buffer U10 |
 | D3 | INT | bus pin 7 |
 | D4 | SYNC | bus pin 8 |
 | D5 | LED | WS2812B-4020 status LED (D1) |
@@ -83,8 +83,8 @@ only on a 5 V stack with no other pull-up.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / 4-Channel
   Thermocouple (MAX31855K) / SLC_THRM_31855 / G3 r1 11-2026".
-- Assembly: JLC places the back side only. Solder by hand, front: A1, D1,
-  J2-J6, R1 and R12. The wire openings of J3-J6 face the board edge.
+- Assembly: JLC places the back side only. Solder by hand, front: A1, D1
+  and J2-J6. The wire openings of J3-J6 face the board edge.
   Snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
   Hold J1 while snapping: the other tab sits in front of its mounting pad next
@@ -105,9 +105,10 @@ before you switch the Loaf off: other Slices may lack this protection.
 Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
 `make -C test/host` runs its host tests, after `pio pkg install`.
 
-**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
-Slice that drives it high keeps every Slice running. Do not run example sketches that use
-pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on:
+U10 keeps such a sketch from holding the other Slices at run, but this Slice would no
+longer see a stop. Do not run example sketches that use pins 2 to 5: D3, D4 and D5 are
+INT, SYNC and the status LED.
 ([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
 - **Serial**, 115200 baud, every 300 ms: the four temperatures in °C, then the
