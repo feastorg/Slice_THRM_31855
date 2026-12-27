@@ -14,8 +14,8 @@ The board is not built, so nothing has been measured. Values marked "calculated"
   [e-stop chain](https://github.com/feastorg/Loaf_x004/blob/main/docs/controller-wiring/index.md#e-stop).
   The chain's 5 V comes from a Pi, a USB charger or the second bench supply, minus to the Loaf's GND. For
   steps 10 and 11: a type K probe with an insulated junction. A cheap one will do.
-- **Nothing here gets hot or moves:** the board has no outputs. What you can destroy is the board, with a
-  reversed supply, or with 12 V on J3 to J6: they take 3.6 V at most.
+- **Nothing on the board gets hot or moves:** the board has no outputs. What you can destroy is the board,
+  with a reversed supply, or with 12 V on J3 to J6: they take 3.6 V at most.
 - **"Switch on"** means: the Loaf's 12 V, then USB. **"Switch off"** means: USB out, the 12 V off, then wait
   until the Nano's 5V pin reads below 1 V.
 - **If something smokes or gets hot: the 12 V first, at the supply's output switch, then USB.**
@@ -80,11 +80,14 @@ The board is not built, so nothing has been measured. Values marked "calculated"
 10. Switch off. The probe on J3, its plus on T1+ (the lower screw), its minus on T1−. Switch on, and warm
     the tip in your hand: the reading rises. If it falls, swap the two wires. Then the tip in stirred ice
     water: −5 to 10 °C, and in boiling water at sea level: 94 to 109 °C (calculated, for a probe of
-    ±2.5 °C). If not: try another probe, then look at that converter.
-11. The correction in the [README](../README.md#accuracy). Switch off, plug the Qwiic device you will use
-    into J1 (3.3 V only), and put the Slice in the closed case. After 30 minutes switched on, read the probe
-    in ice water on each channel in turn. Write the four values down: what is above 1 °C is what you
-    subtract on that channel. If a value is outside −5 to 10 °C: check that terminal and converter.
+    ±2.5 °C). If not: try another probe, then look at that converter. Boiling water scalds. Keep it below
+    and away from the board, and let the probe's cable hang lower than the terminal.
+11. The correction in the [README](../README.md#accuracy). Switch off, plug the Qwiic device into J1 (3.3 V
+    only) if you will use one, and put the Slice in the closed case. After 30 minutes switched on, read the
+    probe in ice water on each channel in turn. Write the four values down: the value minus 1 °C is what you
+    subtract on that channel, also when it is negative. If a value is outside −5 to 10 °C: around 50 °C
+    means swapped wires, the temperature of the room a short in the cable. Else check that terminal and
+    converter.
 
 **A board that passes this page is still not ready for a grounded probe, a bare bead on metal, or any
 voltage on J3 to J6.** Also not tested: the values over the bus, INT, SYNC, the Qwiic data lines and the
