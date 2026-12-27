@@ -117,9 +117,9 @@ INT, SYNC and the status LED.
   little-endian float per enabled channel, NaN for a channel with a fault. The
   fault codes are on serial only. This is not CRUMBS: the contracts have no
   thermocouple family yet.
-- **Do not run it beside an unchanged Slice_VCDC,** which also defaults to address 18.
-  They answer together, and the controller reads a mix of the two that can look like a
-  number. Change VCDC's `I2C_ADR` to 17.
+- **Do not run it beside a Slice_VCDC with a sketch from before 2026-12-27,** or one built
+  for the old address: that one also answers at 18. They answer together, and the controller
+  reads a mix of the two that can look like a number. VCDC's current sketch uses 17.
 - **Enables:** a four-byte I2C write, one byte per channel (0 = off, 1 = on), or
   a serial line such as `1,1,0,1` picks the channels an I2C read returns. All
   are on after a reset. An I2C write of four zeros is ignored, because a
